@@ -198,22 +198,93 @@ where first_name in ('Ullasgouda'));
 
 -- 19. DISPLAY THE EMPLOYEE NAMES, HIGHER DATE, COMMISSION OF FORD'S MANAGER?
 select first_name,hiredate,comm
-from emp1; 
-
+from emp1
+where empno in (select mgr
+from emp1
+where first_name in ('Ullasgouda'));
+use batch10;
 -- 20. DISPLAY THE NUMBER OF EMPLOYEES WHO ARE GETTING SALARY LESS THAN THE BLAKE'S MANAGER
 
-
-
+select count(*)
+from emp1
+where sal< all(select sal
+from emp1
+where mgr in(select empno
+from emp1
+where first_name in ('Ullasgouda')));
+select * from dept;
 -- 21. LIST EMPLOYEES WHO LOCATED IN CHICAGO AND THEIR COMMISSION IS ZERO.
-
+select first_name
+from emp1
+where deptno in (select deptno
+from dept
+where loc in ('Bangalore') )and comm is null ;
 
 -- 22. LIST EMPLOYEES WHO WORK FOR SALES DEPARTMENT AND THEIR SALARY GREATER THAN AVERAGE SALARY OF THEIR DEPARTMENT.
+
+select *
+from emp1
+where sal> all(select avg(sal)
+from emp1
+where deptno in(select deptno 
+from dept
+where dname in ('Python')));
 -- 23. LIST EMPLOYEES WHO ARE WORKING IN RESEARCH DEPARTMENT AND THEY ARE MANAGER.
+select * from emp1;
+select * from dept;
+select *
+from emp1
+where deptno in (select deptno
+from dept
+where dname in ('python'))and empno in (select mgr 
+from emp1
+where mgr is not null );
+
 -- 24. DISPLAY DEPARTMENT NAME OF THE EMPLOYEES WHO EARN COMMISSION.
+
+select dname 
+from dept
+where deptno in (select deptno 
+from emp1
+where comm is not null );
+
+
 -- 25. DISPLAY DEPARTMENT NAME OF THE EMPLOYEE WHO EARN MAXIMUM SALARY AND HAVE NO REPORTING MANAGER.
+select dname
+from dept
+where deptno in (select deptno 
+from emp1
+where sal in (select max(sal)
+from emp1
+where mgr is null )and mgr is null);
+
+
 -- 26. DISPLAY EMPLOYEE DETAILS WHO ARE REPORTING TO BLAKE AND HAVE COMMISSION WITHOUT USING NULL OR NOT NULL
+select first_name
+from emp1
+where mgr in ( select empno
+from emp1
+where first_name in ('Ullasgouda')and comm > 0);
 -- 27. LIST ALL THE DEPTNAME AND LOC OF ALL THE SALESMAN MANAGER-MANAGER'S
+select dname , loc
+from dept
+where deptno in (select deptno 
+from emp1
+where empno in (select mgr 
+from emp1
+where first_name in ('Ullasgouda')));
+
 -- 28. LIST THE EMPLOYEE DEPTNAME AND LOC OF ALL THE EMPLOYEES WHO ARE CLERK ,REPORTING TO BLAKE AND SALARY IS LESSER THAN MARTIN SALARY
+select dname ,loc 
+from dept
+where deptno in (select deptno 
+from emp1 
+where job in ('Python developer')and empno in (select mgr 
+from emp1
+where first_name in ('Ullasgouda'))and sal<(select sal
+from emp1
+where first_name in ('Ullasgouda')));
+
 -- 29. LIST THE EMPLOYEES WHO DOES NOT DIRECTLY REPORT TO PRESIDENT,HAVE COMMISSION AND SALARY MORE THAN MAX SALARY OF ALL THE CLERK WITHOUT USING NULL OR NOT NULL
 -- 30. LIST THE EMPLOYEES WHO JOINED AFTER 2 YEARS OF FIRST EMPLOYEE OF THE COMPANY AND MORE THAN BLAKE SALARY
 -- 31. DISPLAY LOCATION OF ALL THE EMPLOYEES WHO REPORTING TO BLAKE

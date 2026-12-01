@@ -1505,7 +1505,6 @@ from emp1
 where deptno in (select deptno
 from dept
 where dname in ('Python')));
-
 -- 05
 select dname 
 from dept
@@ -1521,7 +1520,47 @@ where deptno in (select deptno
 from dept 
 where dname like'_a%');
 
+select * 
+from emp1
+where empno in (select mgr
+from emp1
+where empno in (select mgr 
+from emp1
+where first_name in ("Ullasgouda")));
+select * from emp1;
+select * from dept ;
+select dname
+from dept
+where deptno in (select deptno 
+from emp1
+where empno in (select mgr
+from emp1
+where empno in (select mgr
+from emp1
+where first_name in ("Ullasgouda"))));
 
-
-
-
+select first_name , hiredate 
+from emp1
+where mgr in (select empno
+from emp1
+where first_name in ('Ullasgouda'));
+select loc 
+from dept
+where deptno in (select deptno 
+from emp1
+where mgr in (select empno
+from emp1
+where first_name in ('Ullasgouda')));
+use batch10;
+SELECT *
+FROM emp1
+WHERE deptno IN (
+    SELECT deptno
+    FROM emp1
+    GROUP BY deptno
+    HAVING COUNT(*) >= ALL (
+        SELECT COUNT(*)
+        FROM emp1
+        GROUP BY deptno
+    )
+);

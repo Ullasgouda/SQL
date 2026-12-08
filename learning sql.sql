@@ -1709,3 +1709,16 @@ where sal > ( select avg(sal)
 from emp1)and mgr is not null 
 group by mgr
 having count(*)>=2);
+-- joins
+SELECT *
+FROM emp1
+CROSS JOIN dept
+cross join stu;
+insert into stu(student_id,student_name,Email,age,city,corse_id)
+values (10022,'ullassss','uiugqfdoqe@2`32',221,'haveri',100);
+-- where emp1.deptno in (10) and dept.dname in ('Data Analyst'); 
+SELECT *
+FROM emp1 e
+INNER JOIN dept d
+inner join stu s
+ON e.deptno = d.deptno;

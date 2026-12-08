@@ -284,28 +284,159 @@ from emp1
 where first_name in ('Ullasgouda'))and sal<(select sal
 from emp1
 where first_name in ('Ullasgouda')));
-
+select * from emp1;
+select * from dept;
 -- 29. LIST THE EMPLOYEES WHO DOES NOT DIRECTLY REPORT TO PRESIDENT,HAVE COMMISSION AND SALARY MORE THAN MAX SALARY OF 
 -- ALL THE CLERK WITHOUT USING NULL OR NOT NULL
-select first_name
 
-
+SELECT *
+FROM emp1
+WHERE mgr > 0
+AND comm > 0
+AND sal > (
+    SELECT MAX(sal)
+    FROM emp1
+    WHERE job = 'Python Developer'
+);
 
 
 -- 30. LIST THE EMPLOYEES WHO JOINED AFTER 2 YEARS OF FIRST EMPLOYEE OF THE COMPANY AND MORE THAN BLAKE SALARY
+select *
+from emp1
+where hiredate > all(select date_add(min(hiredate),interval 2 year)
+from emp1
+)and sal>(select sal
+from emp1
+where first_name in ('ullasgouda'));
+
+
+
 -- 31. DISPLAY LOCATION OF ALL THE EMPLOYEES WHO REPORTING TO BLAKE
+select loc 
+from dept 
+where deptno in (select deptno 
+from emp1
+where mgr in (select empno
+from emp1
+where first_name in ('Ullasgouda')));
+ 
 -- 32. LIST ALL THE EMPLOYEES WHOSE JOB IS SAME AS JONES AND THEIR SALARY LESSER THAN SCOTT
+select * 
+from emp1
+where job in (select job 
+from emp1
+where first_name in ('Ullasgouda'))and sal< (select sal
+from emp1
+where first_name in ('Chidanand'));
+
+
 -- 33.DISPLAY ALL THE EMPLOYEES OF DEPARTMENT 30, 20 WITH THERE ANUAL SALARY AND HAVING ATLEAST 3 EMPLOYEES
+select *,sal*12
+from emp1
+where deptno in (select deptno 
+from emp1
+group by deptno
+having count(*)>3 and deptno in(20,30));
+use batch10;
 -- 34.DISPLAY ALL THE EMPLOYEES WHO ARE EARN LESS THAN ANY OF THE SALESMAN?
+select first_name
+from emp1
+where sal <(select sal
+from emp1
+where first_name in ('Ullasgouda')); 
+
+
 -- 35.DISPLAY ALL THE EMPLOYEES WHO ARE JOINED BEFORE THE LAST PERSON?
+select *
+from emp1 
+where hiredate < (select max(hiredate)
+from emp1
+);
+use batch10;
+
 -- 35.FIND 3RD MINIMUM SALARY IN THE EMPLOYEE TABLE.
+select sal
+from emp1
+where sal>all (select min(sal)
+from emp1
+where sal> all (select min(sal)
+from emp1));
+select * from emp1;
+
+
+
 -- 36.DISPLAY ALL THE EMPLOYEES WHO ARE EARNING MORE THAN ANY OF THE MANAGER.
+select *
+from emp1
+where sal > all (select sal
+from emp1
+where empno in  (select mgr 
+from emp1
+where sal in (select max(sal)
+from emp1
+where mgr is not null )));
+select *
+from emp1
+where empno in (select mgr 
+from emp1
+where sal in (select max(sal)
+from emp1));
+
+select * from emp1 where mgr is not null;
 -- 37.LIST EMPLOYEES WHO JOINED AFTER 4 YEARS OF 1ST EMPLOYEE OF THE COMPANY AND LESS THAN BLAKE SALARY.
+select *
+from emp1 
+where hiredate> (select date_add(min(hiredate),interval 4 year)
+from emp1
+)and sal>(select sal
+from emp1
+where first_name in ('Ullasgouda'));
+
+
 -- 38. DISPLAY THE DEPARTMENT INFORMATION OF EMPLOYEE WHO IS WORKING FOR NEW YORK LOCATION
--- 39.       DISPLAY LOCATION OF EMPLOYEES, WHOSE NAME DOESN'T START WITH A AND SALARY BETWEEN 1000 AND 3000.
+select *
+from dept
+where loc in ('Pune');
+
+-- 39  DISPLAY LOCATION OF EMPLOYEES, WHOSE NAME DOESN'T START WITH A AND SALARY BETWEEN 1000 AND 3000.
+select loc
+from dept 
+where deptno in (select deptno 
+from emp1
+where first_name  not like 'A%' and sal between 10000 and 20000);
+
+
+
 -- 40. DISPLAY DEPARTMENT NAME OF ALL THE EMPLOYEES WHO ARE REPORTING TO BLAKE.
+select dname
+from dept
+where deptno in(select deptno 
+from emp1
+where mgr in (select empno
+from emp1
+where first_name in ('Ullasgouda')));
+
+
 -- 41. DISPLAY MARTIN'S MANAGER'S MANAGER'S DEPARTMENT NAME AND  LOCATION.
+select dname ,loc
+from dept
+where deptno in( select deptno
+from emp1
+where empno in  (select mgr
+from emp1
+where empno in (select mgr
+from emp1
+where first_name in ('Ullasgouda'))));
 -- 42.DISPLAY THE MANAGER NUMBER,JOB AND DEPARTMENT NUMBER FOR THOSE WHO DON'T HAVE COMMISSION IN THE LOCATION CHICAGO OR DALLAS
+select  *
+from emp1
+where empno in ( select mgr
+from emp1
+where comm is not null and deptno in(select deptno 
+from dept
+where loc in('Bangalore','Hyderabad')));
+select * from dept ;
+select * from emp1 where deptno in (10,30);
 -- 43.DISPLAY THE EMPLOYEE DETAILS WITH THEIR ANNUAL SALARY WHO EARN MAXIMUM COMMISSION
 -- 44.DISPLAY ALL THE EMPLOYEE WHOSE DEPARTMENT IS SALES AND WHO IS EARNING SOME COMMISSION (I.E COMMISSION IS NOT NULL OR ZERO)AND WHO IS HIRED BEFORE THE LAST PERSON HIRED.
 -- 45.DISPLAY ALL THE DEPARTMENT NAMES FOR WARD'S MANAGER'S MANAGER 

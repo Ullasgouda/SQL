@@ -1564,3 +1564,148 @@ WHERE deptno IN (
         GROUP BY deptno
     )
 );
+-- 1.wqtd the 2nd max salary in dept number 30
+-- 2.Wqdt the dept name of an emplye who is getting 2nd max sal in the company 
+-- 3.Wqtd emplyes who joind befor earlies join date of emplyes working in dept 10
+-- 4.Wqtd name of an emp's whose manegeres workes in the chenni loc 
+-- 5.wqtd emplyes who recicves comm and works in dept where atlist on emp work in python devoleper 
+-- 6.wqtd dept name of an emp who earns more then sanketh and works in the same dept as gowthem 
+-- 7.wqtd emp who works in the dept having atlist 1 emply earning  more the 80000
+-- 8.wqtd emplyes who works in dept where average sal grater then 50000 
+-- 9.wqtd emplyes who reportes to maneger working in dept 10
+-- 10.wqtd emp who work in dept having atlise two emp reseving comm  
+-- 11.wqtd emp who works in dept having same location as dept no 10 
+-- 12.wqtd emp who works in the dept where the total sal > 100000
+-- 13.wqtd emp who report to maneger earning more the avg sal of all emp
+-- 14.wqtd emp who works in dept having 2nd higest avg sal
+-- 15.wqtd emp who work in detp where max is grate then company avg sal 
+-- 16.wqtd manager who have more then 2 emplyes reporting to them and earn mor then avg sal 
+-- 17.wqtd emp who elong to the dept having max no. of empleyes 
+-- 18.wqtd emp who reportes to maneger who sal is grate then avg sal of all manegers 
+use batch10;
+
+-- 1. WQTD the 2nd max salary in dept number 30.
+select first_name,sal 
+from emp1
+where deptno in (30)and  sal in (select max(sal)
+from emp1
+where deptno in (30)and sal < (select max(sal)
+from emp1 
+where deptno in (30)));
+select * from emp1 where deptno in (30);
+-- 2. WQTD the dept name of an employee who is getting 2nd max salary in the company.
+select dname 
+from dept
+where deptno in (select deptno 
+from emp1
+where sal in (select max(sal)
+from emp1
+where sal <(select max(sal)
+from emp1)));
+
+-- 3. WQTD employees who joined before the earliest join date of employees working in dept 10.
+select *
+from emp1
+where hiredate <  (select min(hiredate)
+from emp1
+where deptno in (10));
+select * from emp1 where deptno in (10);
+-- 4. WQTD name of an emp's whose managers work in the Chennai location.
+select first_name
+from emp1
+where mgr in (select empno
+from emp1
+where deptno in (select deptno 
+from dept
+where loc in ('Chennai') ));
+ select * from dept ;
+-- 5. WQTD employees who receive comm and work in dept where at least one emp work in Python Developer.
+select *
+from emp1
+where comm is not null and deptno in (select deptno 
+from emp1
+where job in ('Python Developer') 
+group by deptno
+having count(*)>2); 
+-- 6. WQTD dept name of an emp who earns more than Sanket and works in the same dept as Gowtham.
+
+-- 7. WQTD emp who works in the dept having at least 1 emp earning more than 80000.
+
+-- 8. WQTD employees who work in dept where average sal greater than 50000.
+
+-- 9. WQTD emp who report to manager working in dept 10.
+
+-- 10. WQTD emp who work in dept having at least two emp receiving comm.
+
+-- 11. WQTD emp who works in dept having same location as dept no 10.
+
+-- 12. WQTD emp who works in the dept where the total sal > 100000.
+
+-- 13. WQTD emp who report to manager earning more than avg sal of all emp.
+
+-- 14. WQTD emp who works in dept having 2nd highest avg sal.
+
+-- 15. WQTD emp who work in dept where max is greater than company avg sal.
+
+-- 16. WQTD manager who have more than 2 employees reporting to them and earn more than avg sal.
+
+-- 17. WQTD emp who belong to the dept having max no. of employees.
+
+-- 18. WQTD emp who report to manager whose sal is greater than avg sal of all managers.
+
+
+
+-- 1\. WQTD employee details who are reporting to the highest-paid manager.
+
+-- 2\. WQTD the manager details who are managing more than 2 employees.
+
+-- 3\. WQTD employee details who are reporting to managers earning more than the company average salary.
+
+-- 4\. WQTD manager details whose salary is greater than the average salary of all employees reporting to the manager.
+
+-- 5\. WQTD manager details who are managing the highest number of employees.
+select * 
+from emp1 
+where empno in ( select mgr 
+from emp1
+group by mgr 
+having count(*)>max(;
+
+
+
+-- 6\. WQTD employee details who are reporting to managers managing more than 3 employees.
+
+select mgr from emp1
+where mgr=1001;
+select *
+from emp1
+where mgr in( select mgr
+from emp1
+where mgr is not null 
+group by mgr
+having count(*)>2);
+
+select mgr
+from emp1
+where mgr is not null 
+group by mgr
+having count(*)>=2;
+
+
+-- 7\. WQTD manager details whose salary is greater than the maximum salary of employees reporting to the manager.
+select * 
+from emp1
+where empno in (select mgr 
+from emp1
+where  sal> (select max(sal)
+from emp1
+where mgr is not null));
+-- 8\. WQTD manager details managing at least 2 employees and earning more than the company average salary.
+select * 
+from emp1
+where empno in (select mgr
+from emp1
+where sal > ( select avg(sal)
+from emp1)and mgr is not null 
+group by mgr
+having count(*)>=2);

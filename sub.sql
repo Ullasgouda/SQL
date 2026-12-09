@@ -697,52 +697,304 @@ where loc in ('Pune')));
 
 select * from dept;
 -- 71. WRITE A QUERY TO DISPLAY THE EMPLOYEE INFORMATION WHO IS NOT TAKING COMMISSION AND JOINED COMPANY AFTER JULY 83.
-select *
-from emp1
-where 
-
+SELECT *
+FROM emp1
+WHERE comm IS NULL
+  AND hiredate > (
+      SELECT MAX(hiredate)
+      FROM emp1
+      WHERE hiredate <= '1983-07-31'
+  );
+select * from emp1;
 
 -- 72.LIST EMPLOYEES FROM SALES AND RESEARCH DEPARTMENT HAVING ATLEAST 2 REPORTING EMPLOYEES .
+select *
+from emp1
+where empno in ( select mgr
+from emp1
+group by mgr 
+having count(*)>2 )and deptno in ( select deptno
+from dept
+where dname in ('Python','Java'));
+
+
 -- 73.LIST EMPLOYEES WHO HAVE COMMISSION GREATER THAN MAXIMUM SALARY OF ALL THE SALESMAN AND WHO DO NOT REPORT TO KING DIRECTLY .
+select *
+from emp1
+where comm > (select max(sal)
+from emp1
+where job in ('Python Developer')and mgr is null);
+select * from emp1;
 -- 74.DISPLAY THE LOCATION OF ALL THE DEAPRTMENTS WHICH HAVE EMPLOYEES JOINED IN THE YEAR 81
+select loc
+from dept
+where deptno in (select deptno 
+from emp1
+where hiredate like ('2020-_____'));
+
 -- 75.DISPLAY DEPARTMENT WISE MINIMUM SALARY WHICH IS LESS THAN AVERAGE SALARY OF EMPLOYEES.
+select deptno
+from emp1
+group by deptno
+having max(sal)<(Select avg(sal)
+from emp1);
+
 -- 76.DISPLAY ALL THE EMPLOYEES WHO ARE REPORTING TO 'JONES'.
+select *
+from emp1
+where mgr in (select empno 
+from emp1
+where first_name in ( 'Ullasgouda'));
 -- 77.DISPLAY ALL THE EMPLOYEE INFORMATION WHO ARE LIVING IN A LOCATION WHICH IS HAVING AT LEAST 2 'O' IN IT.
--- 78.DISPLAY THE NAMES OF EMPLOYEE FROM DEPARTMENT NUMBER 10 WITH SALARY GREATER THAN THAT OF ALL EMPLOYEE WORKING IN OTHER DEPARTMENTS.
--- 79.DISPLAY THE NAMES OF EMPLOYEES WHO EARN HIGHEST SALARY IN THEIR RESPECTIVE JOBS.
--- 80. DISPLAY THE EMPLOYEE NUMBER AND NAME OF EMPLOYEE WORKING AS CLERK AND EARNING HIGHEST SALARY AMONG CLERKS.
--- 81. WRITE A QUERY TO FIND SMITH'S MANAGER'S MANAGER HIREDATE.
--- 82.LIST THE NUMBER OF EMPLOYEES WHOSE JOB IS SALESMAN WORKING FOR NEWYORK AND CHICAGO
--- 83. LIST THE DEPARTMENT NAMES IN WHICH THE EMPLOYEES ARE HIRED BETWEEN 1ST OF JAN 1981 AND 31ST DEC 1982 WITH SALARY MORE THAN 1800.
--- 84.DISPLAY LOCATION OF THE EMPLOYEE WHO EARN MAXIMUM SALARY AND HAVE NO REPORTING MANAGER
--- 85. LIST EMPLOYEES WHO WORKS FOR ACCOUNTING DEPARTMENT AND THEIR SALARY GREATER THAN AVERAGE SALARY OF THEIR DEPARTMENT
--- 86. DISPLAY LOCATION OF THE EMPLOYEE WHO EARN COMMISSION
--- 87.LIST THE EMPLOYEES WHO DOES NOT DIRECTLY REPORT TO PRESIDENT,HAVE COMMISSION AND SALARY MORE THAN MAX SALARY OF ALL THE CLERK WITHOUT USING NULL OR NOT NULL
--- 88.DISPLAY ALL THE EMPLOYEES WHOSE SALARY IS GREATER THAN AVG SAL OF DEPARTMENT 20
--- 89. LIST THE EMPLOYEE DEPTNAME AND LOC OF ALL THE EMPLOYEES WHO ARE CLERK ,REPORTING TO BLAKE AND SALARY IS LESSER THAN MARTIN SALARY
--- 90.DISPLAY LOC AND DNAME WHOSE JOB IS MANAGER AND HAS SAL LESS THAN CLERK.
--- 91.DISPLAY EMPLOYEES LOCATION WHO HAS SOME COMMISSION.
--- 92.DISPLAY EMPNO, ENAME, JOB, WHOSE JOB HAS 'E' IN IT AND DISPLAY EMPNO IN DESCENDING ORDER.
--- 93. DISPLAY DNAME, LOC,DEPTNO OF EMPLOYEES WHO HAS SAME REPORTING MANAGER???
--- 94. DISPLAY AVG SALARY OF ALL EMPLOYEES WHOSE DEPT NAME IS ACCOUNTING???
--- 95. DISPLAY ALL EMPLOYEES DETAILS WHOSE HIREDATE IS IN YEAR 81???
--- 96. DISPAY DETAILS OF SMITH AND EMPLOYEES WORKING AS PRESIDENT ALONG WITH HIKE OF 35% IN SALARY.
--- 97. DISPLAY NUMBER OF EMPLOYEES WHOSE COMMISSION IS MORE THAN SALARY.
--- 98. LIST THE EMPLOYEES WHOSE DAILY SALARY IS GREATER THAN 1500 AND WHO ARE JOINED BEFORE 1982 ONLY.
--- 99. DISPLAY NUMBER OF EMPLOYEES WHOSE COMMISSION IS MORE THAN SALARY.
--- 100. LIST THE EMPLOYEES WHOSE DAILY SALARY IS GREATER THAN 1500 AND WHO ARE JOINED BEFORE 1982 ONLY.
--- 101. DISPLAY ALL THE EMPLOYEES WHOSE JOB SAME AS 'SMITH' AND DEPARTMENT SAME AS 'JONES'  AND SALARY MORE THAN 'TURNER'
--- 102. DISPLAY ALL THE EMPLOYEES WHOSE NAME START WITH 'S' AND HAVING SALARY MORE THAN 'ALLEN' AND LESS THAN FORD
--- 103. DISPLAY ALL THE CLERKS AND ANALYST WHO ARE NOT WORKING FOR 'DALLAS'
--- 104. DISPLAY DEPARTMENT NAME WHICH IS HAVING AT LEAST ONE 'MANAGER'
--- 105. DISPLAY MAXIMUM SALARY OF 'SALES' DEPARTMENT
--- 106. DISPLAY THE 2ND MAXIMUM SALARY
--- 107.DISPLAY THE DEPT NAME OF THE EMP WHO GETS 3RD MAXIMUM SALARY
--- 108. DISPLAY ALL THE EMPLOYEES WHO ARE EARNING MORE THAN ALL THE MANAGERS(JOB).
--- 109. DISPLAY ALL THE EMPLOYEES WHO ARE EARNING MORE THAN ANY OF THE MANAGER(JOB)
--- 110. SELECT EMPNO, JOB AND SALARY OF ALL THE ANALYST WHO ARE EARNING MORE THAN ANY OF THE MANAGER(JOB)
--- 111. SELECT THE DEPARTMENT NAME AND LOCATION OF ALL THE EMPLOYEES WORKING FOR CLARK.
--- 112. SELECT ALL THE EMPLOYEES WORKING FOR DALLAS
--- 113. DISPLAY ALL THE EMPLOYEES WHOSE SALARY IS GREATER THAN AVG SAL OF DEPARTMENT 20
--- 114.DISPLAY ALL THE EMPLOYEES WHO GETS MAXIMUM SALARY.
--- 115.DISPLAY FIRST EMPLOYEE RECORD BASED ON HIREDATE
+select *
+from emp1
+where deptno in (select deptno 
+from dept 
+where loc like '%a%a%') ;
+-- 78. Employees from department 10 earning more than ALL employees in other departments
+SELECT first_name FROM emp1
+WHERE deptno = 10
+AND sal > ALL (SELECT sal FROM emp1 WHERE deptno <> 10);
+
+
+-- 79. Employees earning the highest salary in their respective jobs
+SELECT first_name, job, sal FROM emp1 e
+WHERE sal = (SELECT MAX(sal) FROM emp1 WHERE job = e.job);
+
+
+-- 80. Employee number and name of highest-paid CLERK
+SELECT empno, first_name FROM emp1
+WHERE job = 'CLERK'
+AND sal = (SELECT MAX(sal) FROM emp1 WHERE job = 'CLERK');
+
+
+-- 81. SMITH's manager's manager hire date
+SELECT hiredate FROM emp1
+WHERE empno = (SELECT mgr FROM emp1
+WHERE empno = (SELECT mgr FROM emp1 WHERE first_name = 'SMITH'));
+
+
+-- 82. Count SALESMAN employees in NEW YORK and CHICAGO
+SELECT COUNT(*) FROM emp1
+WHERE job = 'SALESMAN'
+AND deptno IN (SELECT deptno FROM dept
+WHERE loc IN ('NEW YORK', 'CHICAGO'));
+
+
+-- 83. Department names of employees hired between 1981 and 1982 with salary > 1800
+SELECT DISTINCT d.dname FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.hiredate BETWEEN '1981-01-01' AND '1982-12-31'
+AND e.sal > 1800;
+
+
+-- 84. Location of highest-paid employee without a reporting manager
+SELECT d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.mgr IS NULL
+AND e.sal = (SELECT MAX(sal) FROM emp1 WHERE mgr IS NULL);
+
+
+-- 85. ACCOUNTING employees earning more than their department average
+SELECT e.* FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE d.dname = 'ACCOUNTING'
+AND e.sal > (SELECT AVG(e2.sal) FROM emp1 e2
+WHERE e2.deptno = e.deptno);
+
+
+-- 86. Location of employees earning commission
+SELECT DISTINCT d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.comm IS NOT NULL;
+
+
+-- 87. Employees not directly reporting to PRESIDENT, having commission
+-- and salary greater than maximum CLERK salary
+SELECT * FROM emp1
+WHERE mgr NOT IN (SELECT empno FROM emp1 WHERE job = 'PRESIDENT')
+AND comm > 0
+AND sal > (SELECT MAX(sal) FROM emp1 WHERE job = 'CLERK');
+
+
+-- 88. Employees earning more than average salary of department 20
+SELECT * FROM emp1
+WHERE sal > (SELECT AVG(sal) FROM emp1 WHERE deptno = 20);
+
+
+-- 89. CLERKS reporting to BLAKE earning less than MARTIN
+SELECT e.first_name, d.dname, d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.job = 'CLERK'
+AND e.mgr = (SELECT empno FROM emp1 WHERE first_name = 'BLAKE')
+AND e.sal < (SELECT sal FROM emp1 WHERE first_name = 'MARTIN');
+
+
+-- 90. Location and department name of managers earning less than ALL CLERKS
+SELECT DISTINCT d.loc, d.dname FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.empno IN (SELECT mgr FROM emp1 WHERE mgr IS NOT NULL)
+AND e.sal < ALL (SELECT sal FROM emp1 WHERE job = 'CLERK');
+
+
+-- 91. Locations of employees who have commission
+SELECT DISTINCT d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.comm IS NOT NULL;
+
+
+-- 92. EMPNO, ENAME and JOB containing letter E, ordered by EMPNO descending
+SELECT empno, first_name, job FROM emp1
+WHERE job LIKE '%E%'
+ORDER BY empno DESC;
+
+
+-- 93. Department details where employees have the same reporting manager
+SELECT DISTINCT d.dname, d.loc, d.deptno FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.mgr IN (SELECT mgr FROM emp1
+WHERE mgr IS NOT NULL
+GROUP BY mgr HAVING COUNT(*) > 1);
+
+
+-- 94. Average salary of employees in ACCOUNTING
+SELECT AVG(e.sal) FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE d.dname = 'ACCOUNTING';
+
+
+-- 95. All employees hired in 1981
+SELECT * FROM emp1
+WHERE hiredate >= '1981-01-01'
+AND hiredate < '1982-01-01';
+
+
+-- 96. SMITH and PRESIDENT employees with 35% salary hike
+SELECT *, sal * 1.35 AS increased_salary FROM emp1
+WHERE first_name = 'SMITH' OR job = 'PRESIDENT';
+
+
+-- 97. Count employees whose commission is greater than salary
+SELECT COUNT(*) FROM emp1 WHERE comm > sal;
+
+
+-- 98. Employees whose daily salary is greater than 1500 and joined before 1982
+SELECT * FROM emp1
+WHERE sal / 30 > 1500
+AND hiredate < '1982-01-01';
+
+
+-- 99. Count employees whose commission is greater than salary
+SELECT COUNT(*) FROM emp1 WHERE comm > sal;
+
+
+-- 100. Employees whose daily salary is greater than 1500 and joined before 1982
+SELECT * FROM emp1
+WHERE sal / 30 > 1500
+AND hiredate < '1982-01-01';
+
+
+-- 101. Employees with SMITH's job, JONES's department and salary > TURNER
+SELECT * FROM emp1
+WHERE job = (SELECT job FROM emp1 WHERE first_name = 'SMITH')
+AND deptno = (SELECT deptno FROM emp1 WHERE first_name = 'JONES')
+AND sal > (SELECT sal FROM emp1 WHERE first_name = 'TURNER');
+
+
+-- 102. Employees whose name starts with S, salary > ALLEN and < FORD
+SELECT * FROM emp1
+WHERE first_name LIKE 'S%'
+AND sal > (SELECT sal FROM emp1 WHERE first_name = 'ALLEN')
+AND sal < (SELECT sal FROM emp1 WHERE first_name = 'FORD');
+
+
+-- 103. CLERKS and ANALYSTS not working in DALLAS
+SELECT * FROM emp1
+WHERE job IN ('CLERK', 'ANALYST')
+AND deptno IN (SELECT deptno FROM dept WHERE loc <> 'DALLAS');
+
+
+-- 104. Department names having at least one manager
+SELECT dname FROM dept
+WHERE deptno IN (
+    SELECT deptno FROM emp1
+    WHERE empno IN (SELECT mgr FROM emp1 WHERE mgr IS NOT NULL)
+);
+
+
+-- 105. Maximum salary of SALES department
+SELECT MAX(e.sal) FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE d.dname = 'SALES';
+
+
+-- 106. Second maximum salary
+SELECT MAX(sal) FROM emp1
+WHERE sal < (SELECT MAX(sal) FROM emp1);
+
+
+-- 107. Department name of employee earning third maximum salary
+SELECT d.dname FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.sal = (
+    SELECT MAX(sal) FROM emp1
+    WHERE sal < (
+        SELECT MAX(sal) FROM emp1
+        WHERE sal < (SELECT MAX(sal) FROM emp1)
+    )
+);
+
+
+-- 108. Employees earning more than ALL managers
+SELECT * FROM emp1
+WHERE sal > ALL (
+    SELECT DISTINCT e1.sal FROM emp1 e1
+    WHERE e1.empno IN (SELECT mgr FROM emp1 WHERE mgr IS NOT NULL)
+);
+
+
+-- 109. Employees earning more than ANY manager
+SELECT * FROM emp1
+WHERE sal > ANY (
+    SELECT DISTINCT e1.sal FROM emp1 e1
+    WHERE e1.empno IN (SELECT mgr FROM emp1 WHERE mgr IS NOT NULL)
+);
+
+
+-- 110. ANALYSTS earning more than ANY manager
+SELECT empno, job, sal FROM emp1
+WHERE job = 'ANALYST'
+AND sal > ANY (
+    SELECT DISTINCT e1.sal FROM emp1 e1
+    WHERE e1.empno IN (SELECT mgr FROM emp1 WHERE mgr IS NOT NULL)
+);
+
+
+-- 111. Department name and location of employees reporting to CLARK
+SELECT DISTINCT d.dname, d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.mgr = (SELECT empno FROM emp1 WHERE first_name = 'CLARK');
+
+
+-- 112. All employees working in DALLAS
+SELECT * FROM emp1
+WHERE deptno IN (SELECT deptno FROM dept WHERE loc = 'DALLAS');
+
+
+-- 113. Employees earning more than average salary of department 20
+SELECT * FROM emp1
+WHERE sal > (SELECT AVG(sal) FROM emp1 WHERE deptno = 20);
+
+
+-- 114. All employees earning maximum salary
+SELECT * FROM emp1
+WHERE sal = (SELECT MAX(sal) FROM emp1);
+
+
+-- 115. First employee record based on hire date
+SELECT * 
+FROM emp1
+where hiredate = (select min(hiredate)
+from emp1);
+select * from emp1;
+select * from dept;

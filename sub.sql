@@ -438,34 +438,270 @@ where loc in('Bangalore','Hyderabad')));
 select * from dept ;
 select * from emp1 where deptno in (10,30);
 -- 43.DISPLAY THE EMPLOYEE DETAILS WITH THEIR ANNUAL SALARY WHO EARN MAXIMUM COMMISSION
--- 44.DISPLAY ALL THE EMPLOYEE WHOSE DEPARTMENT IS SALES AND WHO IS EARNING SOME COMMISSION (I.E COMMISSION IS NOT NULL OR ZERO)AND WHO IS HIRED BEFORE THE LAST PERSON HIRED.
+select * ,sal*12 Annual_Salary
+from emp1
+where comm in(select max(comm)
+from emp1);
+
+
+-- 44.DISPLAY ALL THE EMPLOYEE WHOSE DEPARTMENT IS SALES AND WHO IS EARNING SOME COMMISSION (I.E COMMISSION IS NOT NULL OR ZERO)
+-- AND WHO IS HIRED BEFORE THE LAST PERSON HIRED.
+select *
+from emp1
+where deptno in ( select deptno
+from dept
+where dname in ('Pyhton'))and comm in(select comm
+from emp1
+where comm > 0 and comm is not null )and hiredate > (select max(hiredate)
+from emp1);
+
+
 -- 45.DISPLAY ALL THE DEPARTMENT NAMES FOR WARD'S MANAGER'S MANAGER 
+select *
+from dept 
+where deptno in ( select deptno 
+from emp1
+where empno in(select mgr
+from emp1
+where empno in (select mgr
+from emp1
+where first_name in ('Ullasgouda'))));
+
+
 -- 46:DISPLAY DEPARTMENT NAMES OF EMPLOYEE'S WHOSE SALARY IS GREATER THAN AVERAGE SALARY OF ALL THE CLERK'S
+select * 
+from dept
+where deptno in(select deptno
+from emp1
+where sal > (select avg(sal)
+from emp1
+where job in ('Python developer')));
 -- 47.DISPLAY THE LAST EMPLOYEE RECORD WITH 25% HIKE IN SALARY.
+select sal*0.25 'sal after 25% hike'
+from emp1
+where hiredate in ( select max(hiredate)
+from emp1);
 -- 48.DISPLAY THE DEPARTMENT NUMBER WHO WORKING IN SALES DEPARTMENT AND THEY ARE MANAGER.
+SELECT 
+    *
+FROM
+    dept
+WHERE
+    deptno IN (SELECT 
+            deptno
+        FROM
+            emp1
+        WHERE
+            job IN ('Python developer')
+                AND empno IN (SELECT 
+                    mgr
+                FROM
+                    emp1));
+
 -- 49.DISPLAY DEPARTMENT NAME OF THE EMPLOYEE WHO EARN MINMUM SALARY AND HAVE REPORTING MANAGER.
+select *
+from dept
+where deptno in ( select deptno 
+from emp1
+where sal in (select min(sal)
+from emp1)and mgr is not null );
+
 -- 50.DISPLAY HIREDATE AND JOB OF ALL THE EMPLOYEES WORKING FOR SALES
+select hiredate , job 
+from emp1
+where job in ('sales');
 -- 51.DISPLAY LOCATION AND DNAME OF EMPLOYEE WHO WORKING AS PRESIDENT
+SELECT loc, dname
+FROM dept
+WHERE deptno IN (
+    SELECT deptno
+    FROM emp1
+    WHERE empno IN (select mgr
+    from emp1
+    where empno in (
+        SELECT mgr
+        FROM emp1
+        WHERE mgr IN (
+            SELECT empno
+            FROM emp1
+        )
+    )
+));
 -- 52.DISPLAY THE DNAME OF EMPLOYEES WHOES SALARY IS MAXIMUM SALARY BUT LESSER THAN 3000
+select dname
+from dept
+where deptno  in ( select deptno 
+from emp1
+where sal in ( select max(sal)
+from emp1
+where sal<30000)); 
 -- 53.DISPLAY THE DEPARTMENT NAME WHO ARE REPORTING TO ADAMS.
+select dname
+from dept
+where deptno in ( select deptno 
+from emp1
+where empno in ( select mgr
+from emp1
+where empno in ( select mgr
+from emp1
+where mgr is not null)));
 -- 54.DISPLAY LAST EMPLOYEE RECORD ACCORDING TO EMPNO.
+select *
+from emp1
+where empno in (select max(empno)
+from emp1);
 -- 55.DISPLAY ALL THE EMPLOYEE WHOSE SALARY IS GREATER THAN AVERAGE SALARY OF DEPARTMENT 30.
+select *
+from emp1
+where sal < (select avg(sal)
+from emp1
+where deptno in (30));
+
 -- 56.DISPLAY THE NUMBER OF EMPLOYEES WHO WORK FOR RESEARCH DEPT AND THEIR SALARY IS LESSER THAN ONE OF THE SALARY IN DEPARTMENT IN 10.
+select count(*)
+from dept
+where deptno in (select deptno 
+from dept
+where dname in ('Python') and deptno in (select deptno 
+from emp1
+where sal < any (select sal
+from emp1
+where deptno in (10))));
+use batch10;
 -- 57.DISPLAY THE DNAME THAT ARE HAVING CLERK IN IT.
+select dname 
+from dept
+where deptno in (select deptno 
+from emp1
+where deptno in(select deptno 
+from emp1
+where job in ('Python developer')));
 -- 58.DISPLAY THE DEPARTMENT NAMES THAT ARE HAVING ATLEAST ONE L IN IT.
+select * 
+from dept
+where deptno in ( select deptno 
+from dept
+where dname like '%l%');
+
 -- 59. DISPLAY ALL THE EMPLOYEES WHO ARE JOINED AFTER BLAKE.
+select *
+from emp1
+where hiredate < (select hiredate 
+from emp1
+where first_name in ('Ullasgouda'));
+
+
 -- 60. LIST THE DEPT NAME THAT ARE HAVING AT LEAST 3 EMPLOYEES BUT NOT MORE THAN 5 EMPLOYEES IN IT.
+select *
+from dept
+where deptno in (select deptno 
+from emp1
+group by deptno 
+having count(*) between 3 and 4);
+
+
 -- 61. DISPLAY THE LOCATION OF ALL EMPLOYEES WHOSE REPORTING MANAGER SALARY IS GREATER THAN 2000.
+select * 
+from dept
+where deptno in (select deptno 
+from emp1
+where mgr in (select empno 
+from emp1
+where sal >30000));
+
+
+
 -- 62.SELECT THE EMPLOYEES WHOSE DNAME IS HAVING AT LEAST TWO 'E' IN IT.
+select *
+from emp1
+where deptno in (select deptno 
+from dept
+where dname like '%e%');
+
+
+
 -- 63.DISPLAY ENAME,SAL OF EMPLOYEES WHO ARE EARNING MORE THAN ANY OF THE ANALYST.
+select first_name,sal
+from emp1
+where sal > any (select sal
+from emp1
+where  job like '%Analyst');
 -- 64.SELECT ALL THE EMPLOYEES WHO ARE WORKING FOR CHICAGO
+select *
+from emp1
+where deptno in (select deptno 
+from dept
+where loc in ('Pune'));
+
+
 -- 65. QUERY TO DISPLAY EMPLOYEE NAMES WHO IS HAVING MINIMUM SALARY IN DEPARTMENT RESEARCH.
+select first_name
+from emp1
+where sal in (select max(sal)
+from emp1
+where deptno in (select deptno 
+from dept
+where dname in ('Python')));
+
+
 -- 66.LIST THE DEPARTMENT NAMES THAT ARE HAVING SALESMAN.
+select *
+from dept
+where deptno in (select deptno 
+from emp1
+where job in('Python developer'));
+
+
 -- 67. LIST THE DEPARTMENT NAMES THAT ARE HAVING AT LEAST 3 EMPLOYES IN IT.
+
+select dname 
+from dept
+where deptno in (select deptno 
+from emp1
+group by deptno
+having count(*)>3);
+
+
+
 -- 68.LIST EMPLOYEES FROM RESEARCH AND ACCOUNTING DEPARTMENT HAVING ATLEAST TWO REPORTING
+select *
+from emp1
+where deptno in (select deptno 
+from dept
+where dname in ('Python','Java')) and empno in ( select mgr 
+from emp1
+where mgr is not null
+GROUP BY mgr
+HAVING COUNT(*) >= 2);
+
+
 -- 69.WRITE A QUERY TO DISPLAY EMPLOYEE NAME, JOB,LOCATION OF ALL EMPLOYEES WHO ARE WORKING AS MANAGER AND WORKS AT CHICAGO.
+select emp1.first_name,emp1.job,dept.loc 
+from emp1
+inner  join dept
+on emp1.deptno = dept.deptno
+where emp1.empno in (select mgr
+from emp1
+where emp1.mgr is not null) and dept.loc in ('Pune'); 
+
+
 -- 70. SELECT ENAME OF EMPLOYEE WHO EARNS 2ND MAX SALARY AND WORKS FOR LOCATION DALLAS.
+select *
+from emp1
+where sal=(select max(sal)
+from emp1
+where sal<(select max(sal)
+from emp1) and deptno in ( select deptno
+from dept
+where loc in ('Pune')));
+
+select * from dept;
 -- 71. WRITE A QUERY TO DISPLAY THE EMPLOYEE INFORMATION WHO IS NOT TAKING COMMISSION AND JOINED COMPANY AFTER JULY 83.
+select *
+from emp1
+where 
+
+
 -- 72.LIST EMPLOYEES FROM SALES AND RESEARCH DEPARTMENT HAVING ATLEAST 2 REPORTING EMPLOYEES .
 -- 73.LIST EMPLOYEES WHO HAVE COMMISSION GREATER THAN MAXIMUM SALARY OF ALL THE SALESMAN AND WHO DO NOT REPORT TO KING DIRECTLY .
 -- 74.DISPLAY THE LOCATION OF ALL THE DEAPRTMENTS WHICH HAVE EMPLOYEES JOINED IN THE YEAR 81

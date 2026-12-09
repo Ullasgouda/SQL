@@ -1719,6 +1719,170 @@ values (10022,'ullassss','uiugqfdoqe@2`32',221,'haveri',100);
 -- where emp1.deptno in (10) and dept.dname in ('Data Analyst'); 
 SELECT *
 FROM emp1 e
-INNER JOIN dept d
-inner join stu s
-ON e.deptno = d.deptno;
+INNER JOIN dept d 
+ON e.deptno = d.deptno
+where d.deptno in(10);
+
+
+
+-- orcale
+
+
+SELECT *
+FROM emp1 e
+INNER JOIN dept d 
+where e.deptno = d.deptno and d.deptno in(10);
+-- WQTD details of empalong with dept details if emp working as python devoleper and therre dept name has a charecter 'y'
+select *
+from emp1
+inner join  dept 
+on emp1.deptno = dept.deptno
+where emp1.job in ('Python Developer') and dname like '%y%';
+
+
+-- orcale
+
+
+
+select *
+from emp1
+inner join  dept 
+where emp1.deptno = dept.deptno and  emp1.job in ('Python Developer') and dname like '%y%';
+-- WQTD dept name and sal of all all emp working in python department 
+select dept.dname , emp1.sal
+from emp1
+inner join dept 
+on emp1.deptno= dept.deptno
+where job in ('Python Developer');
+
+
+-- orcale
+
+select dept.dname , emp1.sal
+from emp1
+inner join dept 
+where emp1.deptno= dept.deptno and  job in ('Python Developer');
+
+-- WQTD dept name and annual sal of all emp who are getting sal more the 40000
+select d.dname ,e.sal
+from emp1 e
+inner join dept d
+on e.deptno = d.deptno
+where e.sal>40000;
+
+-- orcale
+
+select d.dname ,e.sal
+from emp1 e
+inner join dept d
+where e.deptno = d.deptno and  e.sal>40000;
+
+
+-- WQTD dept name and and emp name  all emp having charecter D in there department name 
+select d.dname, e.empno
+from emp1 e
+inner join dept d
+on e.deptno = d.deptno 
+where d.dname like '%d%';
+
+
+-- orcale
+
+select d.dname, e.empno
+from emp1 e
+inner join dept d
+where e.deptno = d.deptno and  d.dname like '%d%';
+
+-- WQTD deptn name and emp name of all emp who are working as data ennginear 
+select d.dname , e.empno
+from emp1 e
+inner join  dept d
+on e.deptno=d.deptno 
+where e.job in ('Data Engineer');
+
+
+-- orcale
+
+
+select d.dname , e.empno
+from emp1 e
+inner join  dept d
+where e.deptno=d.deptno and  e.job in ('Data Engineer');
+-- WQTD dept name and job for all emp where job and dept name having a char A in it 
+select d.dname,e.empno,e.job
+from  emp1 e 
+inner join dept d
+on e.deptno = d.deptno
+where job like '%a%'and d.dname like '%a%';
+
+-- orcale
+
+select d.dname,e.empno,e.job
+from  emp1 e 
+inner join dept d 
+where e.deptno = d.deptno and job like '%a%'and d.dname like '%a%';
+-- WQTD dept name and mgr number off emp reprothing to 1005
+select d.dname ,e.mgr 
+from emp1 e
+inner join dept d
+on e.deptno = d.deptno 
+where e.empno in (1005);
+
+
+-- orcale
+
+
+select d.dname ,e.mgr 
+from emp1 e
+inner join dept d
+where e.deptno = d.deptno and  e.empno in (1005);
+-- WQTD dept name and hiredate of an emp hired after 2023 in python dept or java dept
+select d.dname ,e.hiredate
+from emp1 e
+inner join dept d
+on e.deptno  = d.deptno
+where e.hiredate > '2023-12-31'
+-- (select max(e.hiredate)
+-- from emp1 e
+-- where e.hiredate like '2023______')
+and d.dname in('Python');
+
+
+-- orcale
+
+select d.dname ,e.hiredate
+from emp1 e
+inner join dept d
+where e.deptno  = d.deptno and e.hiredate > '2023-12-31'
+-- (select max(e.hiredate)
+-- from emp1 e
+-- where e.hiredate like '2023______')
+and d.dname in('Python');
+select * from emp1; 
+-- WQTD empname and dept name of all emp who are getting comm in dept no 20 or 40
+select e.first_name ,  d.dname 
+from emp1 e
+inner join dept d
+on e.deptno = d.deptno
+where e.comm is not null and d.deptno in (20,40);
+
+-- orcale
+
+select e.first_name ,  d.dname 
+from emp1 e
+inner join dept d
+where e.comm is not null and d.deptno in (20,40);
+-- WQTD dept name and emp no of all emp's whose emp no are 1002 1005 1007 1010 1015 1020 and working in bangloure  loc  
+select d.dname,e.empno
+from emp1 e
+inner join dept d
+on e.deptno = d.deptno
+where e.empno in (1002,1005,1007,1010,1015,1020) and d.loc in ('Bangalore');
+
+-- orcale
+
+select d.dname,e.empno
+from emp1 e
+inner join dept d
+where e.deptno = d.deptno and  e.empno in (1002,1005,1007,1010,1015,1020) and d.loc in ('Bangalore');
+select * from dept;
